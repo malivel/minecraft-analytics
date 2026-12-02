@@ -57,7 +57,8 @@ def main(argv: list[str] | None = None) -> int:
         players = build_players(cfg.players_count, rng, datetime.now(UTC))
         repository.seed_dimensions(players, BLOCKS, ITEMS)
 
-        policy = AnomalyPolicy(cfg.xray_probability, cfg.dupe_probability, cfg.anomaly_strength, rng)
+        policy = AnomalyPolicy(
+            cfg.xray_probability, cfg.dupe_probability, cfg.anomaly_strength, rng)
         generator = EventGenerator(
             player_ids=repository.player_ids(),
             batch_size=cfg.batch_size,
